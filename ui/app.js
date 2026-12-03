@@ -212,6 +212,11 @@
     rows = [newRow({ name: 'Чіабата', price: '69', format: 'L', qty: '9' }), newRow({ name: 'Трубочки', price: '35', format: 'S', qty: '8' }), newRow({ name: 'Паніні', price: '89', format: 'L', qty: '3' })];
     showAll = false; status(''); renderRows();
   });
+  $('preset-dec2026').addEventListener('click', function () {
+    var P = __req('presets').presets.dec2026;
+    rows = P.rows.map(function (r) { return newRow(r); });
+    showAll = false; status(''); renderRows();
+  });
   $('clear').addEventListener('click', function () { rows = [newRow()]; showAll = false; status(''); renderRows(); });
   $('gen').addEventListener('click', onGenerate);
   $('calib').addEventListener('click', onCalib);

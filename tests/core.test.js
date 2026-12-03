@@ -78,3 +78,11 @@ test('Подготовка: пробелы, регистр, апостроф', (
   const p = plan([row('  чіабата  ', 69, 'L', 1)]);
   assert.strictEqual(p.sheets[0].tags[0].name, 'ЧІАБАТА');
 });
+
+test('Набор «Нові ціни (грудень 2026)»: все названия умещаются и проходят проверку', () => {
+  const { presets } = require('../src/presets');
+  const rows = presets.dec2026.rows;
+  const v = validate(rows);
+  assert.ok(v.ok, JSON.stringify(v.errors));
+  assert.strictEqual(rows.length, 39);
+});

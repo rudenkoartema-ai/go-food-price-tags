@@ -5,7 +5,7 @@
 const fs = require('fs');
 const path = require('path');
 const root = path.join(__dirname, '..');
-const mods = ['config', 'path', 'text', 'assets', 'scene', 'layout', 'validate', 'pdf', 'preview', 'index'];
+const mods = ['config', 'path', 'text', 'assets', 'scene', 'layout', 'validate', 'pdf', 'preview', 'presets', 'index'];
 
 let js = "var __m={};function __def(n,f){__m[n]={f:f,e:null}}function __req(n){n=n.replace(/^\\.\\//,'').replace(/\\.js$/,'');var m=__m[n];if(!m)throw new Error('module '+n);if(!m.e){m.e={exports:{}};m.f(m.e,m.e.exports,__req)}return m.e.exports}\n";
 for (const m of mods) {

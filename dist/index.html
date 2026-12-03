@@ -153,6 +153,7 @@ figcaption { font-size: 13px; color: var(--muted); font-variant-numeric: tabular
       <div class="add">
         <button type="button" class="btn add-btn" id="add">+ Додати товар</button>
         <button type="button" class="btn ghost" id="example">Заповнити прикладом</button>
+        <button type="button" class="btn ghost" id="preset-dec2026">Нові ціни (грудень 2026)</button>
         <button type="button" class="btn ghost" id="clear">Очистити список</button>
       </div>
     </section>
@@ -918,6 +919,33 @@ function logoSvg(A, px) {
 module.exports = { defsSvg, sheetSvg, logoSvg };
 
 });
+__def("presets",function(module,exports,require){
+'use strict';
+// Готовые наборы ценников. Названия - как на ценнике (только буквы и знаки, которые есть в кистевом шрифте).
+// Формат: L - горячая еда, S - выпечка, печенье, напитки.
+const D2026 = [
+  // ГАРЯЧА ЇЖА (L)
+  ['Хот-дог Молочна', 59, 'L'], ['Хот-дог Сирна', 69, 'L'], ['Хот-дог Баварська', 75, 'L'],
+  ['Гамбургер', 65, 'L'], ['Чізбургер', 65, 'L'], ['Чіабата з шинкою', 79, 'L'],
+  ['Сендвіч Курочка', 85, 'L'], ['Сендвіч Балик-Сир', 85, 'L'], ['Сендвіч Салямі', 85, 'L'],
+  ['Паніні Салямі', 75, 'L'], ['Паніні Шинка Сир', 75, 'L'], ['Круасан курка сир', 75, 'L'],
+  ['Піца Курка та Сир', 33, 'L'], ['Піца Салямі', 33, 'L'],
+  // КОНДИТЕРКА (S)
+  ['Донати', 55, 'S'], ['Еклер мікс', 55, 'S'], ['Панкейк', 35, 'S'], ['Трубочка', 75, 'S'], ['Макаронс', 75, 'S'],
+  ['Желейні цукерки', 109, 'S'], ['Горішок', 17, 'S'], ['Круасан', 20, 'S'], ['Печиво з передбаченням', 19, 'S'],
+  ['Печиво Вушка', 29, 'S'], ['Печиво Кранч', 35, 'S'], ['Печиво Колібрі', 39, 'S'], ['Печиво Опеньки', 39, 'S'],
+  ['Печиво Грибочок', 45, 'S'], ['Печиво Рогалик', 49, 'S'],
+  // НАПОЇ (S)
+  ['Ліптон', 42, 'S'], ['Карпатська джерельна 0,5', 29, 'S'], ['Пепсі 0,5', 39, 'S'], ['Севен Ап 0,5', 39, 'S'],
+  ['Мірінда 0,5', 39, 'S'], ['Пепсі банка 0,33', 39, 'S'], ['Пепсі 0,33', 29, 'S'], ['Сік 0,2 л', 29, 'S'],
+  ['Сік Агуня', 29, 'S'], ['Пюре Агуня', 55, 'S'],
+];
+const presets = {
+  dec2026: { title: 'Нові ціни (грудень 2026)', rows: D2026.map((r) => ({ name: r[0], price: String(r[1]), format: r[2], qty: '1' })) },
+};
+module.exports = { presets };
+
+});
 __def("index",function(module,exports,require){
 'use strict';
 const { validate } = require('./validate');
@@ -1155,6 +1183,11 @@ module.exports = { plan, generate, buildCalibrationPdf, validate, layout, summar
   });
   $('example').addEventListener('click', function () {
     rows = [newRow({ name: 'Чіабата', price: '69', format: 'L', qty: '9' }), newRow({ name: 'Трубочки', price: '35', format: 'S', qty: '8' }), newRow({ name: 'Паніні', price: '89', format: 'L', qty: '3' })];
+    showAll = false; status(''); renderRows();
+  });
+  $('preset-dec2026').addEventListener('click', function () {
+    var P = __req('presets').presets.dec2026;
+    rows = P.rows.map(function (r) { return newRow(r); });
     showAll = false; status(''); renderRows();
   });
   $('clear').addEventListener('click', function () { rows = [newRow()]; showAll = false; status(''); renderRows(); });
