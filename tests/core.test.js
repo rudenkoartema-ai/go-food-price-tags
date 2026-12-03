@@ -84,5 +84,5 @@ test('Набор «Нові ціни (грудень 2026)»: все назва�
   const rows = presets.dec2026.rows;
   const v = validate(rows);
   assert.ok(v.ok, JSON.stringify(v.errors));
-  assert.strictEqual(rows.length, 39);
+  assert.strictEqual(rows.length, 26);
 });
